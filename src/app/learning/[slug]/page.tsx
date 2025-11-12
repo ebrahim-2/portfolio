@@ -28,10 +28,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
+  const { slug } = await params
   let projects = await getAllLearningProjects()
-  let project = projects.find((p) => p.slug === params.slug)
+  let project = projects.find((p) => p.slug === slug)
 
   if (!project) {
     return {}
@@ -46,16 +47,17 @@ export async function generateMetadata({
 export default async function LearningProject({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
+  const { slug } = await params
   let projects = await getAllLearningProjects()
-  let project = projects.find((p) => p.slug === params.slug)
+  let project = projects.find((p) => p.slug === slug)
 
   if (!project) {
     notFound()
   }
 
-  let MDXContent = (await import(`../${params.slug}/page.mdx`)).default
+  let MDXContent = (await import(`../${slug}/page.mdx`)).default
 
   return (
     <Container className="mt-16 lg:mt-32">
