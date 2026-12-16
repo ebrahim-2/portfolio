@@ -1,44 +1,48 @@
-import Link from 'next/link'
+import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { GitHubIcon, LinkedInIcon, XIcon } from './SocialIcons'
 
-import { ContainerInner, ContainerOuter } from '@/components/Container'
+const profiles = [
+  { name: 'GitHub', icon: GitHubIcon, url: 'https://github.com/ebrahim-2' },
+  {
+    name: 'LinkedIn',
+    icon: LinkedInIcon,
+    url: 'https://www.linkedin.com/in/ebrahim-alkamesi-368470187/',
+  },
+  { name: 'X', icon: XIcon, url: 'https://x.com/ebrahim_kareem1' },
+]
 
-function NavLink({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
+export function SocialLinks() {
   return (
-    <Link
-      href={href}
-      className="transition hover:text-teal-500 dark:hover:text-teal-400"
-    >
-      {children}
-    </Link>
+    <div className="profiles">
+      {profiles.map(({ name, icon: Icon, url }) => (
+        <a
+          key={name}
+          aria-label={name}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon />
+        </a>
+      ))}
+    </div>
   )
 }
 
 export function Footer() {
   return (
-    <footer className="mt-32 flex-none">
-      <ContainerOuter>
-        <div className="border-t border-zinc-100 pb-16 pt-10 dark:border-zinc-700/40">
-          <ContainerInner>
-            <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-              <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/about">About</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
-                <NavLink href="/uses">Uses</NavLink>
-              </div>
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Ebrahim Alkhamesi. All rights
-                reserved.
-              </p>
-            </div>
-          </ContainerInner>
-        </div>
-      </ContainerOuter>
+    <footer id="contact">
+      <p>Let’s talk</p>
+      <a className="email" href="mailto:contact@ebrahim.pro">
+        contact@ebrahim.pro <ArrowUpRight />
+      </a>
+      <div className="footer-row">
+        <small>© {new Date().getFullYear()} Ebrahim Alkhamesi</small>
+        <SocialLinks />
+        <a className="inline-link" href="#top">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </div>
     </footer>
   )
 }

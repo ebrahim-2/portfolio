@@ -1,0 +1,43 @@
+import { ProjectLayout } from '@/components/ProjectLayout'
+import { MosaedTour } from '@/components/MosaedTour'
+
+export const project = {
+  title: 'Mosaed',
+  description: 'An offline-first ledger for people who sell on credit. Sellers track what’s owed, and customers can check their own balances.',
+  date: '2026',
+  role: 'Founder & software engineer',
+  company: 'Mosaed',
+  technologies: ['React Native', 'Expo', 'SQLite', 'React', 'TypeScript', 'Supabase'],
+  liveUrl: 'https://mosaed.co',
+}
+
+export const metadata = {title: 'Mosaed — Building an offline-first ledger',description:project.description}
+
+export default (props) => <ProjectLayout project={project} showcase={<MosaedTour />} {...props} />
+
+## One sale, two perspectives
+
+Imagine a customer who owes a shop 12,000 rials. They pay 4,000 and leave with a balance of 8,000. Later, they buy another 1,500 on credit while the shop is offline. The seller needs to record the sale right away. The customer needs to see why the balance changed to 9,500.
+
+I built Mosaed around those two moments. The seller can keep working without a connection, and the customer can check the entries once they sync.
+
+## Saving the sale on the phone
+
+On mobile, I used React Native and SQLite to keep a local ledger. When the seller records a sale, the app saves it on the device and queues the change for sync. This lets the seller check the updated balance before the network comes back.
+
+That design creates a second responsibility. A sale can be saved on one device while another device still has an older balance. Mosaed shows sync status so the seller can tell when changes have reached the server.
+
+## Giving customers a view of their own
+
+A customer can request access to their account. After the seller approves it, the customer sees their own transactions in a read-only view. They can check which payment brought the balance down without asking for a photo of the shop’s ledger.
+
+Employees need a different kind of access. An owner can choose what each employee may record and review the activity log to see who made a change.
+
+## From the counter to the browser
+
+At the counter, a seller needs to enter a sale quickly. At a desk, the owner may want to compare collections and unpaid balances across a whole month. I designed the web view to put recent entries, totals and trends side by side.
+
+<figure>
+  <Image src="/projects/mosaed/web.webp" alt="Mosaed web ledger showing example collections, debts and repayment rate" width={1600} height={1000} />
+  <figcaption>Customer overview on the web with sample transactions.</figcaption>
+</figure>

@@ -1,6 +1,7 @@
 import glob from 'fast-glob'
 
-interface Project {
+export interface Project {
+  slug?: string
   title: string
   description: string
   date: string
@@ -25,8 +26,8 @@ async function importProject(
   }
 
   return {
-    slug: projectFilename.replace(/(\/page)?\.mdx$/, ''),
     ...project,
+    slug: projectFilename.replace(/(\/page)?\.mdx$/, ''),
   }
 }
 

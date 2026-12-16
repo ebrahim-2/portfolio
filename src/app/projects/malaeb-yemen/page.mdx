@@ -1,9 +1,9 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
 
 export const project = {
+  slug: 'malaeb-yemen',
   title: 'Malaeb Yemen',
-  description:
-    'A reservation platform for booking sports fields and entertainment clubs in Yemen with ease, streamlining the booking process for sports facilities.',
+  description: 'A mobile booking service for sports fields and recreation clubs in Yemen.',
   date: '2023-08-01',
   role: 'Analyst and Admin Panel Developer',
   company: 'Move Forward',
@@ -14,54 +14,19 @@ export const project = {
 
 export const metadata = {
   title: 'Malaeb Yemen',
-  description:
-    'A reservation platform for booking sports fields and entertainment clubs in Yemen with ease.',
+  description: 'A mobile booking service for sports fields and recreation clubs in Yemen.',
 }
 
 export default (props) => <ProjectLayout project={project} {...props} />
 
-## Overview
+## Behind a pitch booking
 
-Malaeb Yemen is a reservation platform designed to simplify booking sports fields and entertainment clubs across Yemen. The platform connects venue owners with sports enthusiasts, making it easy to find and reserve facilities.
+Players want to find a free field and reserve it. The people running the venue need to see the rest of the day’s schedule, spot conflicts and handle changes. My work focused on that second experience.
 
-**Timeline:** August 2023 – November 2023
+From August to November 2023, I helped map the booking flow and built the React admin panel. I worked with the mobile and backend developers and the UI designer to agree on what each person should see when a reservation changes.
 
-## Role & Responsibilities
+## Building the admin panel
 
-As Analyst and Admin Panel Developer, I contributed to:
+I built a calendar so staff could check bookings across venues. From the dashboard, administrators could also edit facility details, manage access for venue owners, and review customer accounts.
 
-- **Project Analysis:** Collaborated on comprehensive project analysis, defining requirements and user flows
-- **Admin Panel Development:** Designed and developed the admin panel for managing venues, bookings, and users
-- **Team Collaboration:** Worked closely with the backend developer, mobile developer, and UI/UX designer to ensure cohesive implementation
-
-## Key Features
-
-### Admin Panel Capabilities
-
-- **Venue Management:** Add, edit, and manage sports facilities and entertainment clubs
-- **Booking Administration:** Oversee reservations, handle conflicts, and manage schedules
-- **User Management:** Manage customers and venue owners with role-based permissions
-- **Analytics Dashboard:** Track bookings, revenue, and usage patterns
-- **Real-time Updates:** Live booking status and availability tracking
-
-## Technical Implementation
-
-Built a responsive admin panel with ReactJS that provides:
-
-- Intuitive interface for managing multiple venues
-- Calendar view for booking visualization
-- Quick actions for common administrative tasks
-- Search and filter capabilities for efficient management
-- Mobile-responsive design for on-the-go administration
-
-## Collaboration
-
-Worked in a cross-functional team:
-
-- **Backend Developer:** Coordinated API requirements and data structures
-- **Mobile Developer:** Ensured consistency between mobile and web experiences
-- **UI/UX Designer:** Implemented designs with pixel-perfect accuracy
-
-## Impact
-
-The platform has made sports facility booking more accessible in Yemen, helping venue owners maximize their bookings while providing users with a simple way to reserve their favorite sports fields and entertainment venues.
+I integrated the dashboard with the booking API to show changes as they happened. Reports brought reservations, revenue and usage patterns together so venue operators could see which time slots were busiest.

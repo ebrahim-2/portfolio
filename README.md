@@ -1,42 +1,27 @@
-# Spotlight
+# Ebrahim Alkhamesi
 
-Spotlight is a [Tailwind UI](https://tailwindui.com) site template built using [Tailwind CSS](https://tailwindcss.com) and [Next.js](https://nextjs.org).
+Personal portfolio at [ebrahim.pro](https://ebrahim.pro), built with Next.js, React, TypeScript and MDX.
 
-## Getting started
+## Local development
 
-To get started with this template, first install the npm dependencies:
-
-```bash
-npm install
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Next, create a `.env.local` file in the root of your project and set the `NEXT_PUBLIC_SITE_URL` variable to your site's public URL:
+Open [localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_SITE_URL` to override the default public address used for metadata and the sitemap.
 
-```
-NEXT_PUBLIC_SITE_URL=https://example.com
-```
+Run `bun run lint` and `bun run build` before publishing. Use `bun run start` to preview the production build.
 
-Next, run the development server:
+## Changing the portfolio
 
-```bash
-npm run dev
-```
-
-Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
-
-## Customizing
-
-You can start editing this template by modifying the files in the `/src` folder. The site will auto-update as you edit these files.
+- Edit the introduction in `src/app/page.tsx` and the timeline in `src/components/Resume.tsx`.
+- Add a project in `src/app/projects/<slug>/page.mdx`. The project export supplies the archive and sitemap. The path defines the public URL.
+- The Mosaed feature and interactive case study use `src/components/Mosaed.tsx` and `src/components/MosaedTour.tsx`. The mobile and web captures in `public/projects/mosaed` use demo records.
+- The booking previews in `src/components/SelectedProjects.tsx` use artwork from the [Ehjezlee](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) and [Malaeb](https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client) store listings.
+- Shared page styles live in `src/styles/portfolio.css`. Update `src/app/opengraph-image.jpg` when the featured work changes.
 
 ## License
 
+This project started from Tailwind UI’s Spotlight template.
 This site template is a commercial product and is licensed under the [Tailwind UI license](https://tailwindui.com/license).
-
-## Learn more
-
-To learn more about the technologies used in this site template, see the following resources:
-
-- [Tailwind CSS](https://tailwindcss.com/docs) - the official Tailwind CSS documentation
-- [Next.js](https://nextjs.org/docs) - the official Next.js documentation
-- [Headless UI](https://headlessui.dev) - the official Headless UI documentation
-- [MDX](https://mdxjs.com) - the MDX documentation

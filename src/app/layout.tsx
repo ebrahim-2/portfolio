@@ -1,24 +1,22 @@
-import { type Metadata } from 'next'
-
-import { Providers } from '@/app/providers'
-import { Layout } from '@/components/Layout'
+import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-
+import { Providers } from './providers'
+import { Layout } from '@/components/Layout'
+import '@fontsource-variable/manrope'
 import '@/styles/tailwind.css'
+import '@/styles/portfolio.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://ebrahim.pro',
+  ),
+  manifest: '/site.webmanifest',
   title: {
-    template: '%s - Ebrahim Alkhamesi',
-    default:
-      'Ebrahim Alkhamesi - Self-taught developer, founding startup engineer',
+    template: '%s — Ebrahim Alkhamesi',
+    default: 'Ebrahim Alkhamesi — Software engineer and founder',
   },
   description:
-    "I'm Ebrahim, a self-taught software developer from Sana'a, Yemen. As a founding developer in a startup, I have worked on diverse projects across mobile, backend, and frontend, taking on leadership roles and collaborating to deliver impactful solutions.",
-  alternates: {
-    types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
-    },
-  },
+    'Software engineer and founder in Sana’a, Yemen. Building Mosaed, an offline-first ledger for people who sell on credit. Explore my work across mobile, web and AI.',
 }
 
 export default function RootLayout({
@@ -27,13 +25,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+    <html lang="en" suppressHydrationWarning>
+      <body>
         <Providers>
-          <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
+          <Layout>{children}</Layout>
         </Providers>
+        <Analytics />
       </body>
     </html>
   )

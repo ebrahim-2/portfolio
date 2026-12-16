@@ -1,9 +1,9 @@
 import { ProjectLayout } from '@/components/ProjectLayout'
 
 export const project = {
+  slug: 'ehjezlee-platform',
   title: 'Ehjezlee Platform',
-  description:
-    'A comprehensive reservation platform for chalets and farms in Yemen, featuring an admin panel, customer app, provider app, and backend infrastructure.',
+  description: 'A booking platform for chalets and farms in Yemen, with separate tools for guests, property owners and administrators.',
   date: '2023-11-01',
   role: 'Project Manager and Full-Stack Developer',
   company: 'Move Forward',
@@ -21,67 +21,25 @@ export const project = {
 
 export const metadata = {
   title: 'Ehjezlee Platform',
-  description:
-    'A comprehensive reservation platform for chalets and farms in Yemen, featuring an admin panel, customer app, provider app, and backend infrastructure.',
+  description: 'A booking platform for chalets and farms in Yemen, with separate tools for guests, property owners and administrators.',
 }
 
 export default (props) => <ProjectLayout project={project} {...props} />
 
-## Overview
+## Keeping one calendar across three apps
 
-Ehjezlee is a comprehensive reservation platform for chalets and farms in Yemen, featuring an admin panel, customer app, provider app, and backend infrastructure. The platform simplifies the booking process and connects property owners with customers.
+A guest checks dates on their phone. The owner needs to know which nights are taken, and the support team may be handling another booking for the same property. All three need to see the same availability.
 
-**Timeline:** November 2023 – September 2024
+From November 2023 to September 2024, I led the project and built the backend and admin panel. I worked with junior developers and a UI designer to connect the guest and provider apps to the same booking system.
 
-## Role & Responsibilities
+## My part in the platform
 
-As Project Manager and Full-Stack Developer, I led the technical direction and implementation:
+I designed the MongoDB data model for properties, people, reservations and payments. I built a NestJS API with JWT authentication, implemented real-time availability updates and deployed the services on a VPS.
 
-- **Project Analysis:** Led comprehensive project analysis and designed the database architecture from scratch
-- **Backend Development:** Developed a robust backend using NestJS and MongoDB with secure JWT authentication
-- **Admin Panel:** Built an intuitive admin panel with ReactJS for managing properties, bookings, and users
-- **Deployment:** Deployed and configured the entire platform on a VPS server with proper security measures
-- **Team Leadership:** Collaborated with junior developers and a UI/UX designer to coordinate and complete all required work
+For the admin team, I built a React dashboard where staff can manage properties and users, review bookings, and track activity. The customer app brings together photos, amenities, prices, reviews and available dates.
 
-## Technical Architecture
+## Searching in everyday language
 
-### Backend Infrastructure
+After building the booking platform, I worked on a different way to find a property. Guests can describe a trip in a chat, then narrow the results with follow-up questions.
 
-- **Framework:** NestJS with TypeScript for type-safe, scalable backend
-- **Database:** MongoDB for flexible data storage with efficient querying
-- **Authentication:** JWT-based authentication system with role-based access control
-- **API Design:** RESTful API architecture with comprehensive documentation
-
-### Admin Panel
-
-- **Frontend:** ReactJS with modern state management
-- **Features:** Property management, booking oversight, user administration, analytics dashboard
-- **Responsive Design:** Mobile-friendly interface for on-the-go management
-
-### Multi-Platform Support
-
-The platform consists of:
-
-- Customer mobile application for browsing and booking
-- Provider application for property owners
-- Admin web panel for platform management
-- Backend API serving all platforms
-
-## Key Features
-
-- **Property Listings:** Comprehensive property profiles with images, amenities, and pricing
-- **Booking System:** Real-time availability checking and instant booking confirmation
-- **Payment Integration:** Secure payment processing for reservations
-- **Review System:** Customer reviews and ratings for properties
-- **Analytics:** Detailed insights for property owners and platform administrators
-
-## Challenges Overcome
-
-- Designed database schema to handle complex relationships between users, properties, bookings, and payments
-- Implemented real-time availability updates across multiple platforms
-- Coordinated a distributed team to deliver a cohesive product
-- Deployed and maintained infrastructure on a VPS with high availability
-
-## Impact
-
-Ehjezlee has become a go-to platform for chalet and farm reservations in Yemen, streamlining the booking process for both property owners and customers while providing a reliable and user-friendly experience.
+[Read about the Ehjezlee AI assistant](/projects/ai-assistant-ehjezlee)

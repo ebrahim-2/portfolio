@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" preserveAspectRatio="none">
+  <defs>
+    <path id="line" d="M-100 500C250 550 467 545 610 257S812 -160 1300 75" fill="none" stroke="#a4ffe1" stroke-width="1"/>
+    <g id="set">
+      <use href="#line"/><use href="#line" x="8" y="6"/><use href="#line" x="16" y="12"/><use href="#line" x="24" y="18"/><use href="#line" x="32" y="24"/>
+    </g>
+    <g id="ribbon">
+      <use href="#set"/><use href="#set" x="40" y="30"/><use href="#set" x="80" y="60"/><use href="#set" x="120" y="90"/><use href="#set" x="160" y="120"/>
+    </g>
+  </defs>
+  <use href="#ribbon" opacity=".19" transform="rotate(-12 600 250) translate(-30 -52)"/>
+  <use href="#ribbon" opacity=".16" transform="rotate(16 600 250) translate(230 82)"/>
+</svg>
