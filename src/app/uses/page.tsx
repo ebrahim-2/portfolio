@@ -9,8 +9,8 @@ const setup = [
     name: 'Workstation',
     items: [
       [
-        'ROG Strix laptop',
-        'Ryzen 7, 24 GB of RAM and an RTX 3050 for development and builds.',
+        'MacBook Air M4',
+        'My everyday laptop for building and testing mobile and web apps.',
       ],
       [
         'KTC 34-inch curved monitor',
@@ -27,18 +27,23 @@ const setup = [
     name: 'Development',
     items: [
       [
-        'Cursor',
-        'My code editor, with AI assistance for navigating unfamiliar code and debugging.',
+        'Codex',
+        'I use Codex to trace bugs, make changes across files and run tests.',
       ],
       [
-        'Warp',
-        'A terminal for running local apps and working with the command line.',
+        'Claude',
+        'I use Claude to explore design choices and talk through tricky code.',
       ],
     ],
   },
   {
     name: 'Planning',
     items: [
+      [
+        'Google Calendar',
+        'I schedule meetings and block out time for focused work.',
+      ],
+      ['Todoist', 'I keep track of daily tasks and follow-ups here.'],
       ['Notion', 'Where I keep project notes and longer documentation.'],
       ['Linear', 'For tracking issues and planning development work.'],
     ],
