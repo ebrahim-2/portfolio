@@ -30,7 +30,7 @@ export function Phone({
   )
 }
 
-export function MosaedFeature() {
+export function MosaedFeature({ priority = false }: { priority?: boolean }) {
   return (
     <Link className="feature" href="/projects/mosaed">
       <div className="feature-copy">
@@ -55,8 +55,8 @@ export function MosaedFeature() {
         </span>
       </div>
       <div className="devices" aria-hidden="true">
-        <Phone screen="charts" priority />
-        <Phone screen="home" priority />
+        <Phone screen="charts" priority={priority} />
+        <Phone screen="home" priority={priority} />
       </div>
     </Link>
   )

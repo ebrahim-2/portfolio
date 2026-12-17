@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { Providers } from './providers'
@@ -31,6 +32,7 @@ export default function RootLayout({
           <Layout>{children}</Layout>
         </Providers>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

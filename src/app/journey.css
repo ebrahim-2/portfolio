@@ -6,7 +6,7 @@
 }
 .opening {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 3%;
   padding: 40px 0 68px;
@@ -101,8 +101,7 @@
 .dial a:hover {
   color: var(--warm);
 }
-.storyline,
-.expertise > div {
+.expertise > div:not(.skill-loop) {
   display: grid;
   grid-template-columns: 34% 1fr;
   gap: 6%;
@@ -114,8 +113,7 @@
   padding-top: 72px;
 }
 .pin {
-  position: sticky;
-  top: 65px;
+  margin-bottom: 48px;
 }
 .memoir :is(.storyline, .expertise) h2 {
   font-size: clamp(43px, 4.6vw, 67px);
@@ -124,7 +122,7 @@
   margin-bottom: 18px;
 }
 .pin p {
-  max-width: 245px;
+  max-width: 480px;
   margin-bottom: 25px;
 }
 .storyline article {
@@ -171,7 +169,7 @@
 .expertise h2 {
   padding-bottom: 24px;
 }
-.expertise > div {
+.expertise > div:not(.skill-loop) {
   padding: 33px 0;
   border-top: 1px solid var(--line);
 }
@@ -200,8 +198,7 @@
 }
 @media (max-width: 800px) {
   .opening,
-  .storyline,
-  .expertise > div {
+  .expertise > div:not(.skill-loop) {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -247,7 +244,7 @@
   .memoir :is(.storyline, .expertise) p {
     font-size: 16px;
   }
-  .expertise > div {
+  .expertise > div:not(.skill-loop) {
     gap: 14px;
     padding: 24px 0;
   }
@@ -258,45 +255,442 @@
     margin-top: 56px;
   }
 }
-.chapters {
-  display: grid;
-  justify-items: start;
-  gap: 3px;
-  margin: 22px 0 32px;
-}
-.chapters a {
-  font:
-    500 15px ui-monospace,
-    monospace;
-  padding: 7px 0;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.chapters a:before {
-  content: '';
-  width: 20px;
-  height: 2px;
-  background: var(--line);
-  transition: width 0.25s;
-}
-.chapters a[aria-current],
-.chapters a:hover {
-  color: var(--warm);
-}
-.chapters a[aria-current]:before {
-  width: 42px;
-  background: currentColor;
-}
-@media (max-width: 800px), (max-height: 630px) {
-  .chapters {
-    display: none;
-  }
-}
 @media (max-width: 860px) and (min-width: 761px) {
   .masthead nav {
     left: 41%;
     gap: 13px;
+  }
+}
+.book {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  column-gap: 5%;
+  align-items: start;
+  padding: 32px 0 50px;
+}
+.opening {
+  min-height: min(47vw, 630px);
+}
+.opening h1 em {
+  font-style: normal;
+  display: inline-block;
+}
+.storyline {
+  grid-column: 1;
+  min-width: 0;
+  margin-left: 7px;
+}
+.storyline article {
+  padding-bottom: clamp(88px, 14vh, 155px);
+  scroll-margin-top: 18vh;
+}
+.storyline article:last-child {
+  padding-bottom: 12vh;
+}
+.machine {
+  position: sticky;
+  top: max(12px, calc(50vh - 310px));
+  align-self: start;
+  grid-column: 2;
+  grid-row: 1/3;
+  z-index: 2;
+}
+.console-body {
+  max-width: min(100%, 85vh);
+  margin: auto;
+}
+.controls,
+.hardware,
+.hardware button,
+.demo-buttons,
+.receipt > div,
+.receipt span,
+.shell form,
+.skill-loop,
+.skill-loop button,
+.belt > div,
+.belt > div > div {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: center;
+  margin-top: 15px;
+}
+.controls .dial {
+  margin: 0;
+  gap: 7px;
+}
+.hardware {
+  gap: 2px;
+}
+.hardware button {
+  height: 38px;
+  padding: 0 9px;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 13px;
+  border-radius: 24px;
+}
+.hardware button:hover,
+.skill-loop button:hover {
+  background: var(--panel);
+}
+.hardware svg,
+.skill-loop svg,
+.receipt svg {
+  width: 17px;
+  height: 17px;
+}
+.hardware button[aria-pressed='true'] {
+  color: var(--link);
+}
+dialog.shell {
+  margin: auto;
+  width: min(92vw, 520px);
+  padding: 28px;
+  background: #102620;
+  color: #b6ffcf;
+  border-radius: 20px;
+  font:
+    16px/1.6 ui-monospace,
+    monospace;
+}
+.shell::backdrop {
+  background: #101515aa;
+}
+.shell > button {
+  float: right;
+  padding: 4px;
+}
+.shell p {
+  margin: 24px 0;
+}
+.shell label {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+.shell input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.shell input::placeholder {
+  color: #aec4b7;
+}
+.shell form button {
+  background: #b6ffcf;
+  color: #112b21;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-left: 12px;
+}
+.shell :focus-visible {
+  outline-color: #dbffed;
+}
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #def2e9;
+  color: #073c31;
+  padding: 5.5%;
+  gap: 7%;
+  border-radius: 28px;
+  margin-top: 20px;
+  align-items: center;
+  scroll-margin-top: 60px;
+}
+.dark .demo {
+  background: #17382f;
+  color: #effff5;
+}
+.demo h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.052em;
+}
+.demo p {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+.demo p[aria-live] {
+  min-height: 5em;
+}
+.demo-buttons {
+  margin-top: 22px;
+  gap: 12px;
+}
+.demo-buttons button:first-child {
+  background: #073c31;
+  color: white;
+}
+.dark .demo-buttons button:first-child {
+  background: white;
+  color: #073c31;
+}
+.receipt {
+  padding: 26px;
+  background: #fff;
+  color: #113c32;
+  box-shadow: 0 18px 34px -20px #00372244;
+  border-radius: 6px;
+  min-height: 330px;
+  font-variant-numeric: tabular-nums;
+}
+.receipt > div {
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.receipt span {
+  gap: 7px;
+}
+.receipt .totals {
+  margin: 10px 0 12px;
+  padding: 22px 0;
+  border-block: 1px dashed #adc9bd;
+}
+.totals span {
+  display: grid;
+  gap: 0;
+}
+.totals b {
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.04em;
+}
+.skill-loop {
+  gap: 30px;
+  padding-bottom: 42px;
+}
+.project-count {
+  flex: none;
+  color: var(--warm);
+  font-weight: 680;
+}
+.project-count b {
+  font-size: 24px;
+  display: inline-block;
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+.belt {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+}
+.belt > div {
+  width: max-content;
+  animation: reel 40s linear infinite;
+}
+.belt:hover > div {
+  animation-play-state: paused !important;
+}
+.belt span {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  padding-right: 42px;
+  color: var(--muted);
+}
+.skill-loop button {
+  justify-content: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+}
+@keyframes reel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes enter-word {
+  from {
+    transform: translateY(0.22em);
+    opacity: 0.45;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes lift-copy {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes resolve-title {
+  from {
+    filter: blur(5px);
+    opacity: 1;
+  }
+  to {
+    filter: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening em {
+    animation: enter-word 0.54s cubic-bezier(0.2, 0.72, 0.17, 1) backwards;
+  }
+  .opening em:nth-of-type(2) {
+    animation-delay: 0.07s;
+  }
+  .opening em:nth-of-type(3) {
+    animation-delay: 0.14s;
+  }
+  .totals b {
+    animation: enter-word 0.35s;
+  }
+  @supports (animation-timeline: view()) {
+    .storyline h3,
+    .storyline article p {
+      animation: resolve-title linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .storyline article p {
+      animation-name: lift-copy;
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-loop button {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .opening h1 {
+    font-size: 6.9vw;
+  }
+  .demo {
+    gap: 4%;
+    padding: 4%;
+  }
+}
+@media (max-width: 800px) {
+  .book {
+    display: block;
+    padding-top: 0;
+  }
+  .opening {
+    min-height: 0;
+    padding-bottom: 20px;
+  }
+  .opening h1 {
+    font-size: clamp(50px, 14vw, 85px);
+  }
+  .storyline {
+    padding-top: 36px;
+    margin-top: 30px;
+  }
+  .storyline article {
+    padding-bottom: 70px;
+    scroll-margin-top: 210px;
+  }
+  .storyline,
+  .storyline h2 {
+    scroll-margin-top: 185px;
+  }
+  .machine {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    --height: min(calc((100vw - 40px) * 0.9 + 106px), 493px);
+    height: var(--height);
+    top: calc(156px - var(--height));
+  }
+  .console-body {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    max-width: none;
+  }
+  .machine.compact .console-body {
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 156px;
+    box-shadow:
+      0 14px 16px -16px #2223,
+      0 0 0 60vw var(--paper);
+    clip-path: inset(0 -60vw 0);
+  }
+  .compact .model {
+    width: min(42%, 165px);
+    flex: none;
+  }
+  .compact .controls {
+    margin: 0;
+    gap: 2px;
+    min-width: 0;
+  }
+  .compact .dial {
+    gap: 0;
+  }
+  .compact .dial a {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .compact .dial button {
+    border: 0;
+    width: 30px;
+  }
+  .compact .hardware button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .controls {
+    gap: 6px 24px;
+  }
+  .demo {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 26px 6%;
+    border-radius: 22px;
+  }
+  .demo p[aria-live] {
+    min-height: 6.5em;
+  }
+  .receipt {
+    padding: 16px;
+    min-height: 305px;
+  }
+  .receipt > div {
+    font-size: 13px;
+  }
+  .skill-loop {
+    gap: 14px;
+  }
+  .demo-buttons button:first-child {
+    font-size: 13px;
+    padding: 0 13px;
+  }
+}
+@media (max-width: 365px) {
+  .compact .model {
+    width: 36%;
+  }
+  .compact .dial a {
+    font-size: 11px;
+  }
+  .compact .dial button {
+    width: 24px;
+  }
+  .receipt > div {
+    font-size: 12px;
+  }
+  .demo-buttons {
+    gap: 7px;
   }
 }

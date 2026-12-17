@@ -1,4 +1,6 @@
-import { ChapterIndex } from '@/components/ChapterIndex'
+import LedgerDemo from '@/components/LedgerDemo'
+import SkillLoop from '@/components/SkillLoop'
+import { getAllProjects } from '@/lib/projects'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Retro from '@/components/Retro'
@@ -66,76 +68,84 @@ const skills = [
     'I work with designers and developers to decide how a feature should behave. At Ehjezlee, I led the project from database design through deployment on a VPS.',
   ],
 ]
-export default function Home() {
+export default async function Home() {
+  const total = (await getAllProjects()).length
   return (
     <div className="memoir">
-      <section className="opening">
-        <div>
-          <h1>
-            I’m Ebrahim
-            <br />
-            Alkhamesi<span>.</span>
-          </h1>
-          <p>
-            I’m a self-taught software engineer and founder. I went from
-            building booking platforms to creating{' '}
-            <Link className="text-link" href="/projects/mosaed">
-              Mosaed
-            </Link>
-            , an offline ledger for people who sell on credit.
-          </p>
-          <div className="start">
-            <Magnet padding={35} maxOffset={7} magnetStrength={5}>
-              <a className="pill" href="#journey">
-                Follow my journey <ArrowDown />
-              </a>
-            </Magnet>
-            <DownloadCV />
+      <div className="book">
+        <section className="opening">
+          <div>
+            <h1>
+              <em>I’m</em> <em>Ebrahim</em>
+              <br />
+              <em>
+                Alkhamesi<span>.</span>
+              </em>
+            </h1>
+            <p>
+              I’m a self-taught software engineer and founder. I went from
+              building booking platforms to creating{' '}
+              <Link className="text-link" href="/projects/mosaed">
+                Mosaed
+              </Link>
+              , an offline ledger for people who sell on credit.
+            </p>
+            <div className="start">
+              <Magnet padding={35} maxOffset={7} magnetStrength={5}>
+                <a className="pill" href="#journey">
+                  Follow my journey <ArrowDown />
+                </a>
+              </Magnet>
+              <DownloadCV />
+            </div>
           </div>
-        </div>
+        </section>
         <Retro />
-      </section>
-      <section className="storyline" id="journey">
-        <div className="pin">
-          <h2>My journey</h2>
-          <p>Six stops from my first internship to Mosaed.</p>
-          <ChapterIndex years={chapters.map((c) => c[0])} />
-          <Link className="inline-link" href="/projects">
-            Explore all projects <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div>
-          {chapters.map(([year, title, text], i) => (
-            <article key={year} id={'year-' + year}>
-              <time>{year}</time>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              {i === 1 && (
-                <Link href="/projects/fastwork">Inside Fastwork</Link>
-              )}
-              {i === 2 && (
-                <Link href="/projects/talabya-platform">
-                  The Talabya project
-                </Link>
-              )}
-              {i === 3 && (
-                <>
-                  <Link href="/projects/malaeb-yemen">Malaeb Yemen</Link>
-                  <Link href="/projects/ehjezlee-platform">Ehjezlee</Link>
-                </>
-              )}
-              {i === 4 && (
-                <Link href="/projects/ai-assistant-ehjezlee">
-                  How the assistant works
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="storyline" id="journey">
+          <div className="pin">
+            <h2>My journey</h2>
+            <p>Six stops from my first internship to Mosaed.</p>
+
+            <Link className="inline-link" href="/projects">
+              Explore all projects <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <div>
+            {chapters.map(([year, title, text], i) => (
+              <article key={year} id={'year-' + year}>
+                <time>{year}</time>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                {i === 5 && <a href="#demo">Try the offline demo</a>}
+                {i === 1 && (
+                  <Link href="/projects/fastwork">Inside Fastwork</Link>
+                )}
+                {i === 2 && (
+                  <Link href="/projects/talabya-platform">
+                    The Talabya project
+                  </Link>
+                )}
+                {i === 3 && (
+                  <>
+                    <Link href="/projects/malaeb-yemen">Malaeb Yemen</Link>
+                    <Link href="/projects/ehjezlee-platform">Ehjezlee</Link>
+                  </>
+                )}
+                {i === 4 && (
+                  <Link href="/projects/ai-assistant-ehjezlee">
+                    How the assistant works
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
       <MosaedFeature />
+      <LedgerDemo />
       <section id="skills" className="expertise">
         <h2>My skills</h2>
+        <SkillLoop total={total} />
         {skills.map(([title, tools, example]) => (
           <div key={title}>
             <h3>{title}</h3>

@@ -21,6 +21,7 @@
     "@types/react-dom": "^19.0.2",
     "@types/webpack-env": "^1.18.1",
     "@vercel/analytics": "^1.5.0",
+    "@vercel/speed-insights": "^2.1.1",
     "autoprefixer": "^10.4.12",
     "cheerio": "^1.0.0-rc.12",
     "clsx": "^2.1.0",

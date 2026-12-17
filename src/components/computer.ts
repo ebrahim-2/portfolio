@@ -1,14 +1,19 @@
+import { display } from './Display'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-export function computer(parent: HTMLDivElement) {
+export function computer(
+  parent: HTMLDivElement,
+  toggle: () => void,
+  terminal: () => void,
+) {
   const renderer = new T.WebGLRenderer({
     alpha: true,
     antialias: true,
     powerPreference: 'low-power',
   })
   const size = Math.min(
-    1100,
+    navigator.hardwareConcurrency <= 4 ? 700 : 1100,
     Math.ceil(parent.clientWidth * Math.max(1.5, devicePixelRatio)),
   )
   renderer.setSize(size, Math.round(size * 0.9), false)
@@ -112,7 +117,7 @@ export function computer(parent: HTMLDivElement) {
   box(0.76, -1.16, 1.112, 1.45, 0.12, 0.04, ink)
   box(1.31, -1.39, 1.1, 0.24, 0.08, 0.05, trim)
   box(-1.28, -1.2, 1.095, 0.4, 0.4, 0.06, 0x796653, 0.055)
-  box(-1.28, -1.2, 1.14, 0.31, 0.31, 0.085, red, 0.045)
+  const power = box(-1.28, -1.2, 1.14, 0.31, 0.31, 0.085, red, 0.045)
   box(-1.28, -1.16, 1.183, 0.026, 0.113, 0.008, 0xffdfbc)
   box(
     0.12,
@@ -127,6 +132,7 @@ export function computer(parent: HTMLDivElement) {
     box(-0.88 + i * 0.082, -1.2, 1.096, 0.036, 0.3, 0.02, 0x7b7267)
   box(0, -1.84, 2.13, 3.64, 0.22, 1.22, shell, 0.08)
   box(0, -1.73, 2.13, 3.46, 0.04, 1.07, 0x605c55)
+  const keys: T.Mesh[] = []
   const keyShape = new RoundedBoxGeometry(0.221, 0.115, 0.21, 1, 0.03)
   for (let row = 0; row < 4; row++)
     for (let i = 0; i < 14; i++) {
@@ -143,6 +149,7 @@ export function computer(parent: HTMLDivElement) {
         }),
       )
       k.position.set((i - 6.5) * 0.244, -1.664, 1.76 + row * 0.248)
+      keys.push(k)
       group.add(k)
     }
   box(0, -1.664, 2.505, 1.43, 0.115, 0.21, shell)
@@ -194,7 +201,7 @@ export function computer(parent: HTMLDivElement) {
   )
   group.scale.setScalar(0.925)
   group.position.set(0.1, 0.27, 0)
-  const pitch = 0.38,
+  let pitch = 0.38,
     yaw = -0.42
   group.rotation.set(pitch, yaw, 0)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -221,38 +228,77 @@ export function computer(parent: HTMLDivElement) {
   function render() {
     if (!frame) frame = requestAnimationFrame(tick)
   }
-  function draw([year, topic, role]: string[]) {
-    const background = ctx.createRadialGradient(380, 240, 10, 400, 285, 470)
-    background.addColorStop(0, '#164336')
-    background.addColorStop(0.74, '#0c261f')
-    background.addColorStop(1, '#040c0d')
-    ctx.fillStyle = background
-    ctx.fillRect(0, 0, 800, 570)
-    ctx.textAlign = 'center'
-    ctx.shadowColor = '#41fda2'
-    ctx.shadowBlur = 18
-    ctx.fillStyle = '#8be8b6'
-    ctx.font = 'bold 54px monospace'
-    ctx.fillText('– ' + year + ' –', 400, 137)
-    ctx.fillStyle = '#c1ffdc'
-    ctx.font = 'bold 141px monospace'
-    ctx.fillText(topic, 400, 325, 690)
-    ctx.font = 'bold 55px monospace'
-    ctx.fillStyle = '#90ebba'
-    ctx.fillText('> ' + role + ' _', 400, 446, 655)
-    ctx.shadowBlur = 0
-    ctx.fillStyle = '#00120d35'
-    for (let y = 0; y < 570; y += 6) ctx.fillRect(0, y, 800, 2)
-    const shine = ctx.createLinearGradient(0, 0, 290, 500)
-    shine.addColorStop(0, '#f5ffff51')
-    shine.addColorStop(0.46, '#dbffff0d')
-    shine.addColorStop(0.47, '#ffffff00')
-    ctx.fillStyle = shine
-    ctx.fillRect(0, 0, 800, 570)
-    texture.needsUpdate = true
-    render()
+  let timer = 0,
+    release = 0,
+    pressed: T.Mesh | undefined
+  function lift() {
+    if (pressed) pressed.position.y = -1.664
+    pressed = undefined
   }
+  function type(index: number) {
+    if (reduce.matches) return
+    lift()
+    pressed = keys[index % keys.length]
+    pressed.position.y -= 0.062
+    render()
+    clearTimeout(release)
+    release = window.setTimeout(() => {
+      lift()
+      render()
+    }, 100)
+  }
+  function draw([year]: string[], on: boolean) {
+    window.clearTimeout(timer)
+    const angle = ['2019', '2020', '2022', '2023', '2024', '2026'].indexOf(year)
+    pitch = [0.22, 0.29, 0.24, 0.32, 0.25, 0.38][angle]
+    yaw = [-0.14, 0.12, -0.25, 0.18, -0.1, -0.42][angle]
+    reset()
+    rim.color.set(year === '2026' ? 0xffdeba : 0xbad8ff)
+    const start = performance.now()
+    function paint() {
+      const t =
+        reduce.matches || document.hidden || !on
+          ? 1
+          : Math.min(
+              1,
+              (performance.now() - start) / (year === '2026' ? 450 : 1050),
+            )
+      if (on) display(ctx, year, t)
+      else {
+        ctx.fillStyle = '#101817'
+        ctx.fillRect(0, 0, 800, 570)
+      }
+      texture.needsUpdate = true
+      if (t < 1) {
+        if (year === '2019') type(Math.floor(t * 42))
+        timer = window.setTimeout(paint, 58)
+      }
+      render()
+    }
+    paint()
+  }
+  const ray = new T.Raycaster()
+  function hit(e: MouseEvent) {
+    const b = parent.getBoundingClientRect()
+    ray.setFromCamera(
+      new T.Vector2(
+        (2 * (e.clientX - b.left)) / b.width - 1,
+        1 - (2 * (e.clientY - b.top)) / b.height,
+      ),
+      camera,
+    )
+    return ray.intersectObjects([power, plane, ...keys], false)[0]?.object
+  }
+  function click(e: MouseEvent) {
+    const object = hit(e)
+    if (object === power) toggle()
+    if (object === plane) terminal()
+    if (object && keys.includes(object as T.Mesh))
+      type(keys.indexOf(object as T.Mesh))
+  }
+  parent.addEventListener('click', click)
   function move(e: PointerEvent) {
+    parent.style.cursor = hit(e) ? 'pointer' : ''
     if (reduce.matches || e.pointerType === 'touch') return
     const b = parent.getBoundingClientRect()
     targetY = yaw + ((e.clientX - b.left) / b.width - 0.5) * 0.55
@@ -269,9 +315,13 @@ export function computer(parent: HTMLDivElement) {
   parent.addEventListener('pointerleave', reset)
   return {
     draw,
+    type,
     dispose() {
       parent.removeEventListener('pointermove', move)
       parent.removeEventListener('pointerleave', reset)
+      parent.removeEventListener('click', click)
+      clearTimeout(timer)
+      clearTimeout(release)
       scene.traverse((o) => {
         if (o instanceof T.Mesh) {
           o.geometry.dispose()

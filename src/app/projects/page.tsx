@@ -20,7 +20,7 @@ export default async function Projects() {
       <header className="page-heading">
         <h1>Selected work</h1>
       </header>
-      <MosaedFeature />
+      <MosaedFeature priority />
       <section className="block-section">
         <div className="section-head">
           <h2>Booking platforms</h2>
