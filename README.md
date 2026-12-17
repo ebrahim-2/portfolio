@@ -17,15 +17,13 @@ Run `bun run lint` and `bun run build` before publishing. Use `bun run start` to
 
 - Edit the introduction and chapters in `src/app/page.tsx`. The About page uses `src/components/Resume.tsx` for work history.
 - Add a project in `src/app/projects/<slug>/page.mdx`. The project export supplies the archive and sitemap. The path defines the public URL.
-- The Mosaed feature and interactive case study use `src/components/Mosaed.tsx` and `src/components/MosaedTour.tsx`. The mobile and web captures in `public/projects/mosaed` use demo records.
+- The Mosaed feature and case study use `src/components/Mosaed.tsx` and `src/components/MosaedTour.tsx`. The mobile and web captures in `public/projects/mosaed` use demo records.
 - The booking previews in `src/components/SelectedProjects.tsx` use artwork from the [Ehjezlee](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) and [Malaeb](https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client) store listings.
 - Shared page styles live in `src/styles/portfolio.css`. Update `src/app/opengraph-image.jpg` when the featured work changes.
 
 ## Interactive homepage
 
 The year links and chapter selection live in `src/components/Retro.tsx`. Match each year to a scene in `Display.ts` and a static fallback in `public/terminal-YYYY.webp`. The Three.js computer uses a canvas texture. Touch browsers defer loading the model until interaction. Reduced motion and data saver use the static artwork. Magnet and Decrypted Text are adapted from React Bits.
-
-The ledger simulation in `LedgerDemo.tsx` uses local component state and sample amounts. It never sends a transaction. The terminal accepts only predefined portfolio commands.
 
 ## Checking a release
 

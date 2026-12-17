@@ -1,4 +1,3 @@
-import LedgerDemo from '@/components/LedgerDemo'
 import SkillLoop from '@/components/SkillLoop'
 import { getAllProjects } from '@/lib/projects'
 import Link from 'next/link'
@@ -38,7 +37,7 @@ const chapters = [
   [
     '2026',
     'Building my own product',
-    'A seller has just taken a partial payment. The customer wants to know what’s left. The phone is offline. That’s the moment I designed Mosaed around. I built a local ledger that saves the payment immediately, then syncs it so the customer can check their own balance.',
+    'I founded Mosaed to help sellers track credit sales when the connection drops. I built the mobile ledger with React Native and SQLite so a payment updates the seller’s balance immediately. Once it syncs, the customer can check the same entry.',
   ],
 ]
 const skills = [
@@ -116,7 +115,6 @@ export default async function Home() {
                 <time>{year}</time>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                {i === 5 && <a href="#demo">Try the offline demo</a>}
                 {i === 1 && (
                   <Link href="/projects/fastwork">Inside Fastwork</Link>
                 )}
@@ -142,7 +140,6 @@ export default async function Home() {
         </section>
       </div>
       <MosaedFeature />
-      <LedgerDemo />
       <section id="skills" className="expertise">
         <h2>My skills</h2>
         <SkillLoop total={total} />

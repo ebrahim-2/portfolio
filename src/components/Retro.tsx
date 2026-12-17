@@ -1,15 +1,7 @@
 'use client'
 import Image from 'next/image'
-import { useCallback, useState, useEffect, useRef } from 'react'
-import {
-  ChevronLeft,
-  ChevronRight,
-  Power,
-  Terminal,
-  Volume2,
-  VolumeX,
-  X,
-} from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import DecryptedText from './DecryptedText'
 
 const stops = [
@@ -20,53 +12,15 @@ const stops = [
   ['2024', 'AI search', 'Ehjezlee'],
   ['2026', 'Mosaed', 'Founder'],
 ]
-const commands: Record<string, string> = {
-  skills: '#skills',
-  projects: '/projects',
-  journey: '#journey',
-  contact: '#contact',
-  mosaed: '#demo',
-}
-const help =
-  'Available commands: help, journey, skills, projects, mosaed, contact, exit.'
-
 export default function Retro() {
   const host = useRef<HTMLDivElement>(null)
-  const modal = useRef<HTMLDialogElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const scene = useRef<ReturnType<typeof import('./computer').computer> | null>(
     null,
   )
-  const audio = useRef<AudioContext | null>(null)
   const [index, setIndex] = useState(5)
-  const [sound, setSound] = useState(false)
   const [ready, setReady] = useState(false)
-  const [on, setOn] = useState(true)
-  const [message, setMessage] = useState(help)
   const [year, topic, role] = stops[index]
-  const beep = useCallback(() => {
-    const ac = audio.current
-    if (!ac || ac.state !== 'running') return
-    const oscillator = ac.createOscillator(),
-      gain = ac.createGain()
-    oscillator.type = 'triangle'
-    oscillator.frequency.value = 460
-    gain.gain.setValueAtTime(0.055, ac.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09)
-    oscillator.connect(gain).connect(ac.destination)
-    oscillator.start()
-    oscillator.stop(ac.currentTime + 0.1)
-  }, [])
-  const toggle = useCallback(() => {
-    setOn((v) => !v)
-    beep()
-  }, [beep])
-  function open() {
-    setOn(true)
-    setMessage(help)
-    modal.current?.showModal()
-    modal.current?.querySelector('input')?.focus()
-  }
   useEffect(() => {
     let gone = false
     const parent = host.current!
@@ -87,7 +41,7 @@ export default function Retro() {
       import('./computer')
         .then(({ computer }) => {
           if (gone) return
-          scene.current = computer(parent, toggle, open)
+          scene.current = computer(parent)
           setReady(true)
         })
         .catch(() => {
@@ -134,19 +88,16 @@ export default function Retro() {
       window.removeEventListener('scroll', load)
       scene.current?.dispose()
       scene.current = null
-      void audio.current?.close()
       window.removeEventListener('scroll', read)
       window.removeEventListener('resize', read)
     }
-  }, [toggle])
+  }, [])
   useEffect(() => {
-    if (ready) scene.current?.draw(stops[index], on)
-  }, [index, on, ready])
+    if (ready) scene.current?.draw(stops[index])
+  }, [index, ready])
   function change(offset: number) {
     const next = (index + offset + stops.length) % stops.length
     setIndex(next)
-    setOn(true)
-    beep()
     if (document.getElementById('journey')!.getBoundingClientRect().top < 220)
       document.getElementById('year-' + stops[next][0])?.scrollIntoView()
   }
@@ -157,9 +108,6 @@ export default function Retro() {
           className="model"
           ref={host}
           aria-hidden="true"
-          style={{
-            opacity: !on && !ready ? 0.24 : 1,
-          }}
           onTouchStart={(e) => {
             const t = e.touches[0]
             swipe.current =
@@ -212,83 +160,8 @@ export default function Retro() {
               <ChevronRight />
             </button>
           </div>
-          <div className="hardware">
-            <button
-              onClick={toggle}
-              aria-pressed={on}
-              aria-label="Computer power"
-              title="Computer power"
-            >
-              <Power />
-            </button>
-            <button onClick={open} aria-label="Open terminal">
-              <Terminal />
-              Terminal
-            </button>
-            <button
-              title="Sound"
-              aria-label="Sound"
-              aria-pressed={sound}
-              onClick={async () => {
-                if (sound) {
-                  await audio.current?.suspend()
-                  setSound(false)
-                } else {
-                  audio.current ??= new AudioContext()
-                  await audio.current.resume()
-                  setSound(true)
-                  beep()
-                }
-              }}
-            >
-              {sound ? <Volume2 /> : <VolumeX />}
-            </button>
-          </div>
         </div>
       </div>
-      <dialog ref={modal} aria-label="Portfolio terminal" className="shell">
-        <button
-          aria-label="Close terminal"
-          onClick={() => modal.current?.close()}
-        >
-          <X />
-        </button>
-        <h2>ebrahim.pro / terminal</h2>
-        <p role="status">{message}</p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            const input = e.currentTarget.elements.namedItem(
-              'command',
-            ) as HTMLInputElement
-            const cmd = input.value.toLowerCase().trim()
-            input.value = ''
-            if (cmd === 'exit') modal.current?.close()
-            else if (Object.hasOwn(commands, cmd)) {
-              modal.current?.close()
-              location.assign(commands[cmd])
-            } else
-              setMessage(cmd === 'help' ? help : 'Unknown command. ' + help)
-          }}
-        >
-          <label>
-            &gt;{' '}
-            <input
-              autoComplete="off"
-              aria-label="Command"
-              name="command"
-              placeholder="Type a command"
-              onChange={(e) => {
-                scene.current?.type(
-                  e.target.value.charCodeAt(e.target.value.length - 1) || 0,
-                )
-                beep()
-              }}
-            />
-          </label>
-          <button>Run</button>
-        </form>
-      </dialog>
     </div>
   )
 }

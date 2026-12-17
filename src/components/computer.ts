@@ -2,11 +2,7 @@ import { display } from './Display'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-export function computer(
-  parent: HTMLDivElement,
-  toggle: () => void,
-  terminal: () => void,
-) {
+export function computer(parent: HTMLDivElement) {
   const renderer = new T.WebGLRenderer({
     alpha: true,
     antialias: true,
@@ -117,7 +113,7 @@ export function computer(
   box(0.76, -1.16, 1.112, 1.45, 0.12, 0.04, ink)
   box(1.31, -1.39, 1.1, 0.24, 0.08, 0.05, trim)
   box(-1.28, -1.2, 1.095, 0.4, 0.4, 0.06, 0x796653, 0.055)
-  const power = box(-1.28, -1.2, 1.14, 0.31, 0.31, 0.085, red, 0.045)
+  box(-1.28, -1.2, 1.14, 0.31, 0.31, 0.085, red, 0.045)
   box(-1.28, -1.16, 1.183, 0.026, 0.113, 0.008, 0xffdfbc)
   box(
     0.12,
@@ -247,7 +243,7 @@ export function computer(
       render()
     }, 100)
   }
-  function draw([year]: string[], on: boolean) {
+  function draw([year]: string[]) {
     window.clearTimeout(timer)
     const angle = ['2019', '2020', '2022', '2023', '2024', '2026'].indexOf(year)
     pitch = [0.22, 0.29, 0.24, 0.32, 0.25, 0.38][angle]
@@ -257,17 +253,13 @@ export function computer(
     const start = performance.now()
     function paint() {
       const t =
-        reduce.matches || document.hidden || !on
+        reduce.matches || document.hidden
           ? 1
           : Math.min(
               1,
               (performance.now() - start) / (year === '2026' ? 450 : 1050),
             )
-      if (on) display(ctx, year, t)
-      else {
-        ctx.fillStyle = '#101817'
-        ctx.fillRect(0, 0, 800, 570)
-      }
+      display(ctx, year, t)
       texture.needsUpdate = true
       if (t < 1) {
         if (year === '2019') type(Math.floor(t * 42))
@@ -277,28 +269,7 @@ export function computer(
     }
     paint()
   }
-  const ray = new T.Raycaster()
-  function hit(e: MouseEvent) {
-    const b = parent.getBoundingClientRect()
-    ray.setFromCamera(
-      new T.Vector2(
-        (2 * (e.clientX - b.left)) / b.width - 1,
-        1 - (2 * (e.clientY - b.top)) / b.height,
-      ),
-      camera,
-    )
-    return ray.intersectObjects([power, plane, ...keys], false)[0]?.object
-  }
-  function click(e: MouseEvent) {
-    const object = hit(e)
-    if (object === power) toggle()
-    if (object === plane) terminal()
-    if (object && keys.includes(object as T.Mesh))
-      type(keys.indexOf(object as T.Mesh))
-  }
-  parent.addEventListener('click', click)
   function move(e: PointerEvent) {
-    parent.style.cursor = hit(e) ? 'pointer' : ''
     if (reduce.matches || e.pointerType === 'touch') return
     const b = parent.getBoundingClientRect()
     targetY = yaw + ((e.clientX - b.left) / b.width - 0.5) * 0.55
@@ -315,11 +286,9 @@ export function computer(
   parent.addEventListener('pointerleave', reset)
   return {
     draw,
-    type,
     dispose() {
       parent.removeEventListener('pointermove', move)
       parent.removeEventListener('pointerleave', reset)
-      parent.removeEventListener('click', click)
       clearTimeout(timer)
       clearTimeout(release)
       scene.traverse((o) => {

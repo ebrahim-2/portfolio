@@ -827,26 +827,6 @@ footer p {
   width: 100%;
   padding: 3.6%;
 }
-.switcher {
-  display: inline-flex;
-  border-radius: 30px;
-  padding: 4px;
-  background: #003429;
-}
-.switcher button {
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 650;
-  border-radius: 30px;
-}
-.switcher button:focus-visible {
-  outline-color: white;
-  outline-offset: 1px;
-}
-.switcher button[aria-pressed='true'] {
-  color: #07392f;
-  background: #fff;
-}
 .about {
   grid-template-columns: 1.25fr 1fr;
   align-items: center;
@@ -938,15 +918,6 @@ footer p {
   }
   .tour small {
     margin-top: 12px;
-  }
-  .switcher {
-    width: 100%;
-    justify-content: space-around;
-  }
-  .switcher button {
-    flex: 1;
-    padding: 9px 4px;
-    font-size: 13px;
   }
   .archive small {
     gap: 8px;

@@ -1,85 +1,97 @@
-Professional Experience
-Move Forward
-Founding Software Developer
+# Ebrahim Abdulkareem Mohammed Al-khamesi
 
-05/2022 – present
-Sana'a, Yemen
-Freelancing Projects 02/2020 – 03/
-Remote
+Software Engineer & Founder | Sana’a, Yemen
 
-GroceriStar
-JavaScript Developer
+[ebrahemkreem40@gmail.com](mailto:ebrahemkreem40@gmail.com) · [+967 775212129](tel:+967775212129) · [github.com/ebrahim-2](https://github.com/ebrahim-2) · [ebrahim.pro](https://ebrahim.pro)
 
-03/2019 – 06/
-Remote, Internship
-Projects
+I build mobile and web products for sellers and booking teams. I founded Mosaed, an offline-first ledger for credit sales, and led development of Ehjezlee’s reservation platform at Move Forward.
 
-1. AI Assistant for Ehjezlee (Move Forward)
-   An AI-powered assistant integrated into the Ehjezlee platform, enabling users to search
-   and filter chalet and farm properties using natural language. Built with OpenAI,
-   Langraph, and FastAPI, the assistant allows real-time interaction through a chat socket.
+## Experience
 
-09/2024 – 12/
-Role : Developer
-Responsibilities :
+### [Mosaed  /  Founder & Software Engineer](https://mosaed.co) | 2026 – Present
 
-Designed and developed the AI assistant using OpenAI and Langraph to process
-natural language queries.
-Created and integrated a chat socket for real-time communication between users and
-the AI.
-Developed the backend with FastAPI to support AI interactions and property
-search/filter functionalities.
-Built the necessary tools in the backend to ensure seamless communication between
-the user, AI, and property database.
-Integrated the assistant smoothly into the Ehjezlee platform to enhance user
-experience and improve property search efficiency. 2. Ehjezlee Platform (Move Forward)
-A reservation platform for chalets and farms in Yemen, featuring an admin panel,
-customer app, provider app, and backend.
-11/2023 – 09/
-Role : Project Manager and Full-Stack Developer
-Responsibilities :
+- Built an Arabic mobile ledger with React Native, Expo and SQLite. Sellers can record sales and payments offline and sync pending entries when their connection returns.
 
-Led project analysis and database design.
-Developed the backend using NestJS and MongoDB with JWT authentication.
-Built the admin panel with ReactJS and deployed the platform on a VPS server.
-Collaborated with a junior developers and UI/UX designer to complete the work
-required 3. Malaeb Yemen (Move Forward)
-A reservation platform for booking sports fields and entertainment clubs in Yemen with
-ease.
-08/2023 – 11/
-Role : Analyst and Admin Panel Developer
-Responsibilities :
+- Built a read-only view where customers can verify payments and balances across shops after each seller approves access.
 
-Collaborated on project analysis and developed the admin panel.
-Collaborated with the backend developer, mobile developer, and UI/UX designer. 4. Talabya Platform (Move Forward)
-A shopping app offering a personalized shopping experience with secure payments and
-exclusive discounts.
-Role : Analyst and Frontend Developer
-Responsibilities :
+- Built employee permissions and an activity log for owners, plus a React dashboard for reviewing collections, unpaid balances and monthly trends.
 
-Collaborated on project analysis and developed the admin panel and merchant web
-portal.
-Worked closely with the backend, mobile developers, and UI/UX designer. 5. Muedaat (Move Forward)
-Equipment, an electronic platform that enables you to access a wide range of different
-services provided by owners and request them directly and easily.
-Role : Analyst and Admin Panel Developer
+### Move Forward  /  Founding Software Developer | May 2022 – Present
 
-Responsibilities :
+- Led the Ehjezlee booking project from database design to deployment, coordinating junior developers and a UI designer across the customer, provider and admin apps.
 
-Collaborated on project analysis and developed the admin panel.
-Collaborated with backend, mobile developers, and UI/UX designer. 6. Foodpoint (Freelancing Project)
-A food-related app developed for customer engagement.
-Role : Analyst and Mobile Developer
-Responsibilities :
+- Built booking dashboards, merchant tools and a conversational property search service.
 
-Designed and built the mobile app using Flutter. 7. Hezare (Freelancing Project)
-A mobile app for a client built with Flutter and Firebase.
-Role : Mobile Developer
-Responsibilities :
+### Freelance  /  Full-Stack Developer | Feb 2020 – Mar 2022
 
-Designed and developed the app from scratch. 8. Fastwork (Freelancing Project)
-A mobile app for a client focused on productivity.
-Role : Mobile Developer
-Responsibilities :
+- Designed and shipped mobile apps for remote clients using Flutter and Firebase, including Foodpoint, Hezare and Fastwork.
 
-Designed and built the app using Flutter and Firebase.
+### GroceriStar  /  JavaScript Developer Intern | Mar 2019 – Jun 2019
+
+- Contributed JavaScript code as part of a remote development team.
+
+## Technical skills
+
+**Mobile** — React Native, Expo, SQLite, Flutter, Dart, GetX, Firebase, App Store and Google Play releases
+
+**Web** — TypeScript, JavaScript, React, Next.js, HTML, CSS, Tailwind CSS, Bootstrap, Redux, Zustand, Legend State, TanStack Query and Table, caching, progressive web apps
+
+**Backend** — Node.js, NestJS, Python, FastAPI, MongoDB, PostgreSQL, Supabase, EdgeDB, REST, GraphQL, WebSockets, JWT, authentication and authorization
+
+**AI engineering** — OpenAI APIs, embeddings, fine-tuning, LangChain, LangGraph, LangSmith
+
+**Infrastructure** — Ubuntu, VPS deployment, Nginx, PM2, Git, GitHub Actions, CI/CD
+
+**Product** — Requirements analysis, system architecture, Jobs to Be Done, Lean Canvas
+
+## Selected projects
+
+### [Mosaed  /  Offline-first ledger](https://mosaed.co) | 2026 – Present
+
+- Designed the sync flow to distinguish payments saved on a phone from entries already visible to customers. A sync indicator shows sellers when the server has received their changes.
+
+### [Ehjezlee  /  AI search assistant](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) | Sep 2024 – Dec 2024
+
+- Connected OpenAI and LangGraph to property listings through a FastAPI service. Guests can refine a search in a WebSocket chat without repeating earlier filters.
+
+### [Ehjezlee  /  Reservation platform](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) | Nov 2023 – Sep 2024
+
+- Designed the MongoDB data model for properties, guests and reservations. Built the NestJS API with JWT authentication, the React admin panel and live availability updates. Deployed the platform on a VPS.
+
+### [Malaeb Yemen  /  Sports venue bookings](https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client) | Aug 2023 – Nov 2023
+
+- Mapped the booking flow with the mobile and backend teams. Built a React calendar and admin tools to manage venues, resolve schedule conflicts and review reservations.
+
+### [Talabya  /  E-commerce platform](https://play.google.com/store/apps/details?id=com.stepfwd.talabya_customer) | Jun 2023 – Nov 2023
+
+- Analyzed order workflows and built the merchant portal and admin panel for a shopping app.
+
+### [Muedaat  /  Equipment services](https://play.google.com/store/apps/details?id=com.stepfwd.heavy) | Mar 2023 – Aug 2023
+
+- Defined service request flows and built the admin panel connecting customers with equipment owners.
+
+### Foodpoint, Hezare and Fastwork  /  Freelance apps | Jun 2020 – Aug 2021
+
+- Built Foodpoint for food discovery and ordering. Developed Hezare and the Fastwork task manager from scratch using Flutter and Firebase.
+
+## Courses
+
+- [The Web Developer Bootcamp](https://www.udemy.com/course/the-web-developer-bootcamp/) — Udemy
+
+- [The Advanced Web Developer Bootcamp](https://www.udemy.com/course/the-advanced-web-developer-bootcamp/) — Udemy
+
+- [NestJS: The Complete Developer’s Guide](https://www.udemy.com/course/nestjs-the-complete-developers-guide/) — Udemy
+
+- TypeScript: The Complete Developer’s Guide — Udemy
+
+- [Modern React with Redux](https://www.udemy.com/course/react-redux/) — Udemy
+
+- [Dart and Flutter: The Complete Developer’s Guide](https://www.udemy.com/course/dart-and-flutter-the-complete-developers-guide) — Udemy
+
+- [Introduction to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) — LangChain Academy
+
+- [Introduction to LangSmith](https://academy.langchain.com/courses/intro-to-langsmith) — LangChain Academy
+
+## Languages
+
+Arabic — Native · English — Business proficiency
