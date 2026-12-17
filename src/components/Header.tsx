@@ -7,7 +7,8 @@ import { ArrowUpRight, Moon, Sun, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 const navigation = [
-  ['Home', '/'],
+  ['Journey', '/#journey'],
+  ['Skills', '/#skills'],
   ['Work', '/projects'],
   ['About', '/about'],
   ['Uses', '/uses'],
