@@ -82,12 +82,10 @@ export default async function Home() {
               </em>
             </h1>
             <p>
-              I’m a self-taught software engineer and founder. I went from
-              building booking platforms to creating{' '}
-              <Link className="text-link" href="/projects/mosaed">
-                Mosaed
-              </Link>
-              , an offline ledger for people who sell on credit.
+              I’m a self-taught software engineer and founder. I combine{' '}
+              <strong>product thinking</strong> with{' '}
+              <strong>full-stack engineering</strong> to make complex software
+              simple to use.
             </p>
             <div className="start">
               <Magnet padding={35} maxOffset={7} magnetStrength={5}>
