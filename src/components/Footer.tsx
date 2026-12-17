@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon, XIcon } from './SocialIcons'
 
 const profiles = [
@@ -33,9 +33,17 @@ export function Footer() {
   return (
     <footer id="contact">
       <p>Let’s talk</p>
-      <a className="email" href="mailto:contact@ebrahim.pro">
-        contact@ebrahim.pro <ArrowUpRight />
-      </a>
+      {/* Keep Cloudflare from rewriting the link before React hydrates. */}
+      <div
+        dangerouslySetInnerHTML={{
+          __html: `<!--email_off--><a class="email" href="mailto:contact@ebrahim.pro">
+            contact@ebrahim.pro
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a><!--/email_off-->`,
+        }}
+      />
       <div className="footer-row">
         <small>© {new Date().getFullYear()} Ebrahim Alkhamesi</small>
         <SocialLinks />
