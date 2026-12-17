@@ -9,30 +9,18 @@
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: 3%;
-  padding: 66px 0 90px;
+  padding: 40px 0 68px;
 }
-.hello,
 .start,
 .dial,
 .dial button {
   display: flex;
   align-items: center;
 }
-.hello {
-  gap: 13px;
-  font-weight: 650;
-  font-size: 15px;
-}
-.hello img {
-  width: 47px;
-  height: 47px;
-  border-radius: 50%;
-  object-fit: cover;
-}
 .opening h1 {
   font-size: clamp(60px, 7.45vw, 107px);
   line-height: 0.98;
-  margin: 26px 0;
+  margin: 0 0 26px;
 }
 .opening h1 span {
   color: #f35a29;
@@ -68,17 +56,10 @@
   z-index: -1;
 }
 .model {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   aspect-ratio: 10/9;
   background: center/contain no-repeat;
-}
-.model:before {
-  content: '';
-  position: absolute;
-  inset: 76% 10% 4% 5%;
-  background: radial-gradient(ellipse, #38271952, transparent 67%);
-  filter: blur(10px);
-  z-index: -1;
 }
 .model canvas {
   width: 100%;
@@ -112,6 +93,9 @@
 }
 .dial a {
   min-width: 155px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
   text-align: center;
 }
 .dial a:hover {
@@ -226,7 +210,7 @@
   }
   .opening h1 {
     font-size: clamp(54px, 14.4vw, 86px);
-    margin: 18px 0;
+    margin: 0 0 18px;
   }
   .machine {
     width: min(100%, 430px);

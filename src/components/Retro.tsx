@@ -10,6 +10,7 @@ const stops = [
   ['2026', 'Mosaed', 'Founder'],
 ]
 export default function Retro() {
+  const swipe = useRef<{ x: number; y: number } | null>(null)
   const host = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(stops.length - 1)
   const [ready, setReady] = useState(false)
@@ -43,6 +44,27 @@ export default function Retro() {
     <div className="machine">
       <div
         ref={host}
+        onTouchStart={(e) => {
+          const point = e.touches[0]
+          swipe.current =
+            e.touches.length === 1
+              ? { x: point.clientX, y: point.clientY }
+              : null
+        }}
+        onTouchCancel={() => {
+          swipe.current = null
+        }}
+        onTouchEnd={(e) => {
+          const start = swipe.current
+          swipe.current = null
+          if (!start) return
+          const dx = e.changedTouches[0].clientX - start.x
+          const dy = e.changedTouches[0].clientY - start.y
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6)
+            setIndex(
+              (i) => (i + stops.length + (dx < 0 ? 1 : -1)) % stops.length,
+            )
+        }}
         className="model"
         aria-hidden="true"
         style={{

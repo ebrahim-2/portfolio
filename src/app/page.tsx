@@ -1,12 +1,10 @@
 import { ChapterIndex } from '@/components/ChapterIndex'
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Retro from '@/components/Retro'
 import Magnet from '@/components/Magnet'
 import { DownloadCV } from '@/components/Resume'
 import { MosaedFeature } from '@/components/Mosaed'
-import portrait from '@/images/portrait.jpg'
 import './journey.css'
 
 const chapters = [
@@ -73,21 +71,18 @@ export default function Home() {
     <div className="memoir">
       <section className="opening">
         <div>
-          <div className="hello">
-            <Image alt="" src={portrait} priority /> Hello from Sana’a, Yemen
-          </div>
           <h1>
             I’m Ebrahim
             <br />
             Alkhamesi<span>.</span>
           </h1>
           <p>
-            I’m a self-taught software engineer and founder. I went from writing
-            JavaScript for a remote team to building{' '}
+            I’m a self-taught software engineer and founder. I went from
+            building booking platforms to creating{' '}
             <Link className="text-link" href="/projects/mosaed">
               Mosaed
             </Link>
-            , a ledger that keeps working when the internet drops.
+            , an offline ledger for people who sell on credit.
           </p>
           <div className="start">
             <Magnet padding={35} maxOffset={7} magnetStrength={5}>
@@ -103,7 +98,7 @@ export default function Home() {
       <section className="storyline" id="journey">
         <div className="pin">
           <h2>My journey</h2>
-          <p>From my first internship to founding Mosaed.</p>
+          <p>Six stops from my first internship to Mosaed.</p>
           <ChapterIndex years={chapters.map((c) => c[0])} />
           <Link className="inline-link" href="/projects">
             Explore all projects <ArrowUpRight size={17} />
