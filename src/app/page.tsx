@@ -1,6 +1,7 @@
 import SkillLoop from '@/components/SkillLoop'
 import { getAllProjects } from '@/lib/projects'
 import Link from 'next/link'
+import { HeroPortrait } from '@/components/HeroPortrait'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Retro from '@/components/Retro'
 import Magnet from '@/components/Magnet'
@@ -71,72 +72,71 @@ export default async function Home() {
   const total = (await getAllProjects()).length
   return (
     <div className="memoir">
-      <div className="book">
-        <section className="opening">
-          <div>
-            <h1>
-              <em>I’m</em> <em>Ebrahim</em>
-              <br />
-              <em>
-                Alkhamesi<span>.</span>
-              </em>
-            </h1>
-            <p>
-              I’m a self-taught software engineer and founder. I combine{' '}
-              <strong>product thinking</strong> with{' '}
-              <strong>full-stack engineering</strong> to make complex software
-              simple to use.
-            </p>
-            <div className="start">
-              <Magnet padding={35} maxOffset={7} magnetStrength={5}>
-                <a className="pill" href="#journey">
-                  Follow my journey <ArrowDown />
-                </a>
-              </Magnet>
-              <DownloadCV />
-            </div>
+      <section className="opening">
+        <div>
+          <h1>
+            <em>I’m</em> <em>Ebrahim</em>
+            <br />
+            <em>
+              Alkhamesi<span>.</span>
+            </em>
+          </h1>
+          <p>
+            I’m a self-taught software engineer and founder. I combine{' '}
+            <strong>product thinking</strong> with{' '}
+            <strong>full-stack engineering</strong> to make complex software
+            simple to use.
+          </p>
+          <div className="start">
+            <Magnet padding={35} maxOffset={7} magnetStrength={5}>
+              <a className="pill" href="#journey">
+                Follow my journey <ArrowDown />
+              </a>
+            </Magnet>
+            <DownloadCV />
           </div>
-        </section>
-        <Retro />
-        <section className="storyline" id="journey">
-          <div className="pin">
-            <h2>My journey</h2>
-            <p>Six stops from my first internship to Mosaed.</p>
+        </div>
+        <HeroPortrait />
+      </section>
+      <section className="storyline" id="journey">
+        <div className="pin">
+          <h2>My journey</h2>
+          <p>Six stops from my first internship to Mosaed.</p>
 
-            <Link className="inline-link" href="/projects">
-              Explore all projects <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div>
-            {chapters.map(([year, title, text], i) => (
-              <article key={year} id={'year-' + year}>
-                <time>{year}</time>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                {i === 1 && (
-                  <Link href="/projects/fastwork">Inside Fastwork</Link>
-                )}
-                {i === 2 && (
-                  <Link href="/projects/talabya-platform">
-                    The Talabya project
-                  </Link>
-                )}
-                {i === 3 && (
-                  <>
-                    <Link href="/projects/malaeb-yemen">Malaeb Yemen</Link>
-                    <Link href="/projects/ehjezlee-platform">Ehjezlee</Link>
-                  </>
-                )}
-                {i === 4 && (
-                  <Link href="/projects/ai-assistant-ehjezlee">
-                    How the assistant works
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      </div>
+          <Link className="inline-link" href="/projects">
+            Explore all projects <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <Retro />
+        <div className="chapters">
+          {chapters.map(([year, title, text], i) => (
+            <article key={year} id={'year-' + year}>
+              <time>{year}</time>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {i === 1 && (
+                <Link href="/projects/fastwork">Inside Fastwork</Link>
+              )}
+              {i === 2 && (
+                <Link href="/projects/talabya-platform">
+                  The Talabya project
+                </Link>
+              )}
+              {i === 3 && (
+                <>
+                  <Link href="/projects/malaeb-yemen">Malaeb Yemen</Link>
+                  <Link href="/projects/ehjezlee-platform">Ehjezlee</Link>
+                </>
+              )}
+              {i === 4 && (
+                <Link href="/projects/ai-assistant-ehjezlee">
+                  How the assistant works
+                </Link>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
       <MosaedFeature />
       <section id="skills" className="expertise">
         <h2>My skills</h2>

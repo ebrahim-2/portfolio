@@ -4,12 +4,15 @@
 .dark .memoir {
   --warm: #ff956c;
 }
-.opening {
+.opening,
+.storyline {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1.08fr 1fr;
+  column-gap: 5%;
+}
+.opening {
   align-items: center;
-  gap: 3%;
-  padding: 40px 0 68px;
+  padding: 24px 0 50px;
 }
 .start,
 .dial,
@@ -207,15 +210,12 @@
     gap: 30px;
   }
   .opening {
-    padding: 30px 0 46px;
+    padding: 30px 0 24px;
+    gap: 12px;
   }
   .opening h1 {
     font-size: clamp(54px, 14.4vw, 86px);
     margin: 0 0 18px;
-  }
-  .machine {
-    width: min(100%, 430px);
-    margin: auto;
   }
   .start {
     margin-top: 24px;
@@ -231,18 +231,20 @@
     gap: 6px;
   }
   .pin {
-    position: static;
+    margin-bottom: 24px;
   }
   .pin p {
     max-width: none;
     margin-bottom: 12px;
   }
-  .storyline,
+  .storyline {
+    display: block;
+    padding-top: 36px;
+  }
   .expertise {
     padding-top: 46px;
   }
   .storyline article {
-    margin-left: 7px;
     padding: 0 0 44px 24px;
   }
   .memoir :is(.storyline, .expertise) p {
@@ -265,22 +267,15 @@
     gap: 13px;
   }
 }
-.book {
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  column-gap: 5%;
+.storyline {
   align-items: start;
-  padding: 32px 0 50px;
-}
-.opening {
-  min-height: min(47vw, 630px);
+  padding-bottom: 50px;
 }
 .opening h1 em {
   font-style: normal;
   display: inline-block;
 }
-.storyline {
-  grid-column: 1;
+.chapters {
   min-width: 0;
   margin-left: 7px;
 }
@@ -436,33 +431,17 @@
   }
 }
 @media (max-width: 800px) {
-  .book {
-    display: block;
-    padding-top: 0;
-  }
-  .opening {
-    min-height: 0;
-    padding-bottom: 20px;
-  }
   .opening h1 {
     font-size: clamp(50px, 14vw, 85px);
-  }
-  .storyline {
-    padding-top: 36px;
-    margin-top: 30px;
   }
   .storyline article {
     padding-bottom: 70px;
     scroll-margin-top: 210px;
   }
-  .storyline,
-  .storyline h2 {
-    scroll-margin-top: 185px;
-  }
   .machine {
     width: 100%;
     max-width: 430px;
-    margin: auto;
+    margin: 0 auto 36px;
     --height: min(calc((100vw - 40px) * 0.9 + 55px), 442px);
     height: var(--height);
     top: calc(156px - var(--height));

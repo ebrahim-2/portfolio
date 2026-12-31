@@ -1,0 +1,34 @@
+.art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.art::before {
+  content: '';
+  position: absolute;
+  inset: 19% 14% 9%;
+  border-radius: 50%;
+  background: radial-gradient(#f35a29 1.1px, transparent 1.4px) center / 6px 6px;
+  mask-image: linear-gradient(165deg, #000 10%, transparent 85%);
+}
+.crop {
+  position: absolute;
+  inset: 0 14% 9%;
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 39.56% 39.56%;
+}
+.crop img {
+  position: absolute;
+  width: 171%;
+  max-width: none;
+  height: auto;
+  left: -43%;
+  top: -1.5%;
+  filter: brightness(1.16);
+}
+@media (max-width: 800px) {
+  .art {
+    max-width: 410px;
+  }
+}

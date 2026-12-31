@@ -18,7 +18,7 @@ export default function Retro() {
   const scene = useRef<ReturnType<typeof import('./computer').computer> | null>(
     null,
   )
-  const [index, setIndex] = useState(5)
+  const [index, setIndex] = useState(0)
   const [ready, setReady] = useState(false)
   const [year, topic, role] = stops[index]
   useEffect(() => {
@@ -62,15 +62,12 @@ export default function Retro() {
         ? Math.max(260, innerHeight * 0.48)
         : innerHeight * 0.5
       const active = Math.max(
-        document.getElementById('journey')!.getBoundingClientRect().top <=
-          (compact ? 210 : 100)
-          ? 0
-          : -1,
+        0,
         articles.filter((el) => el.getBoundingClientRect().top <= threshold)
           .length - 1,
       )
       if (last !== active) {
-        setIndex(active < 0 ? 5 : active)
+        setIndex(active)
         last = active
       }
       machine.classList.toggle(
@@ -126,9 +123,6 @@ export default function Retro() {
         >
           {!ready && (
             <Image
-              priority={year === '2026'}
-              loading={year === '2026' ? undefined : 'eager'}
-              fetchPriority="high"
               src={'/terminal-' + year + '.webp'}
               alt=""
               width={800}
