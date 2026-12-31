@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: 'Ebrahim Alkhamesi — Software engineer and founder',
   },
   description:
-    'Software engineer and founder in Sana’a, Yemen. Building Mosaed, an offline-first ledger for people who sell on credit. Explore my work across mobile, web and AI.',
+    'Software engineer and founder in Sana’a, Yemen. Building Mosaed, a local-first ledger for people who sell on credit. Explore my work across mobile, web and AI.',
 }
 
 export default function RootLayout({

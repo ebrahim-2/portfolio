@@ -4,7 +4,7 @@ Software Engineer & Founder | Sana’a, Yemen
 
 [ebrahemkreem40@gmail.com](mailto:ebrahemkreem40@gmail.com) · [+967 775212129](tel:+967775212129) · [github.com/ebrahim-2](https://github.com/ebrahim-2) · [ebrahim.pro](https://ebrahim.pro)
 
-I build mobile and web products for sellers and booking teams. I founded Mosaed, an offline-first ledger for credit sales, and led development of Ehjezlee’s reservation platform at Move Forward.
+I build mobile and web products for sellers and booking teams. I founded Mosaed, a local-first ledger for credit sales, and led development of Ehjezlee’s reservation platform at Move Forward.
 
 ## Experience
 
@@ -46,7 +46,7 @@ I build mobile and web products for sellers and booking teams. I founded Mosaed,
 
 ## Selected projects
 
-### [Mosaed  /  Offline-first ledger](https://mosaed.co) | 2026 – Present
+### [Mosaed  /  Local-first ledger](https://mosaed.co) | 2026 – Present
 
 - Designed the sync flow to distinguish payments saved on a phone from entries already visible to customers. A sync indicator shows sellers when the server has received their changes.
 

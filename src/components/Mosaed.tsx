@@ -47,7 +47,7 @@ export function MosaedFeature({ priority = false }: { priority?: boolean }) {
           Mosaed
         </h2>
         <p>
-          An offline-first ledger for people who sell on credit. Track sales,
+          A local-first ledger for people who sell on credit. Track sales,
           payments, and what’s still owed.
         </p>
         <span className="pill">
