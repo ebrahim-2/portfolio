@@ -54,7 +54,7 @@ const skills = [
   ],
   [
     'APIs and data',
-    'Node.js, NestJS, MongoDB, SQLite, Supabase',
+    'Node.js, NestJS, PostgreSQL, MongoDB, SQLite, Supabase',
     'I designed the relationships between guests, properties and bookings in Ehjezlee. In Mosaed, I use SQLite to keep a working copy of the ledger on the phone.',
   ],
   [

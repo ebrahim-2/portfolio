@@ -14,8 +14,8 @@ export const selected = [
     name: 'Malaeb Yemen',
     slug: 'malaeb-yemen',
     description: 'A booking platform for sports venues across Yemen.',
-    image: 'malaeb-app',
-    alt: 'Malaeb mobile app showing available sports venues',
+    image: 'malaeb-play',
+    alt: 'Malaeb venue search and pitch prices beside two illustrated footballers',
   },
 ]
 
@@ -25,8 +25,8 @@ export function Preview({ item }: { item: (typeof selected)[number] }) {
       <Image
         src={`/projects/${item.image}.webp`}
         alt={item.alt}
-        width={720}
-        height={1280}
+        width={item.image === 'malaeb-play' ? 1200 : 720}
+        height={item.image === 'malaeb-play' ? 1600 : 1280}
       />
     </div>
   )

@@ -8,6 +8,7 @@ const names = [
   'Flutter',
   'Next.js',
   'SQLite',
+  'PostgreSQL',
   'MongoDB',
   'Python',
   'Supabase',

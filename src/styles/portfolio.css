@@ -403,15 +403,13 @@ footer p {
   width: 61%;
   top: -28%;
 }
-.malaeb-app {
-  background: linear-gradient(#212124, #34361c);
+.malaeb-play {
+  background: #222;
 }
-.malaeb-app img {
-  width: 57%;
-  top: -27%;
-  mask-image:
-    linear-gradient(to right, transparent, #000 12% 88%, transparent),
-    linear-gradient(transparent 21.8%, #000 25%);
+.malaeb-play img {
+  width: 84%;
+  top: -53%;
+  mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent);
 }
 .selected a:hover img {
   scale: 1.035;
