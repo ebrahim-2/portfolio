@@ -26,16 +26,16 @@ export default function About() {
             shipping apps for clients.
           </p>
           <p>
-            At Move Forward, I worked with designers and developers on{' '}
+            At Move Forward, I led development of{' '}
             <Link className="text-link" href="/projects/ehjezlee-platform">
               Ehjezlee
             </Link>{' '}
-            and{' '}
+            and rebuilt{' '}
             <Link className="text-link" href="/projects/malaeb-yemen">
               Malaeb
-            </Link>
-            . A lot of my work happened behind the booking screen, building the
-            systems that let venue owners manage reservations.
+            </Link>{' '}
+            from scratch. I built the mobile app and admin dashboard, designed
+            the database and wrote the booking API.
           </p>
           <p>
             Today I’m building{' '}

@@ -20,7 +20,7 @@ I build mobile and web products for sellers and booking teams. I founded Mosaed,
 
 - Led the Ehjezlee booking project from database design to deployment, coordinating junior developers and a UI designer across the customer, provider and admin apps.
 
-- Built booking dashboards, merchant tools and a conversational property search service.
+- Built the new Malaeb platform from scratch. I designed the PostgreSQL schema and built the Go API, Flutter app and React admin dashboard.
 
 ### Freelance  /  Full-Stack Developer | Feb 2020 – Mar 2022
 
@@ -36,7 +36,7 @@ I build mobile and web products for sellers and booking teams. I founded Mosaed,
 
 **Web** — TypeScript, JavaScript, React, Next.js, HTML, CSS, Tailwind CSS, Bootstrap, Redux, Zustand, Legend State, TanStack Query and Table, caching, progressive web apps
 
-**Backend** — Node.js, NestJS, Python, FastAPI, MongoDB, PostgreSQL, Supabase, EdgeDB, REST, GraphQL, WebSockets, JWT, authentication and authorization
+**Backend** — Go, Node.js, NestJS, Python, FastAPI, MongoDB, PostgreSQL, Supabase, EdgeDB, REST, GraphQL, WebSockets, JWT, authentication and authorization
 
 **AI engineering** — OpenAI APIs, embeddings, fine-tuning, LangChain, LangGraph, LangSmith
 
@@ -50,6 +50,10 @@ I build mobile and web products for sellers and booking teams. I founded Mosaed,
 
 - Designed the sync flow to distinguish payments saved on a phone from entries already visible to customers. A sync indicator shows sellers when the server has received their changes.
 
+### [Malaeb Yemen  /  Sports venue bookings](https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client) | 2026
+
+- Combined player, venue operator and coach workflows in one Flutter app. Connected the app and a TypeScript dashboard to the same API so staff can manage online and walk-in bookings.
+
 ### [Ehjezlee  /  AI search assistant](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) | Sep 2024 – Dec 2024
 
 - Connected OpenAI and LangGraph to property listings through a FastAPI service. Guests can refine a search in a WebSocket chat without repeating earlier filters.
@@ -57,10 +61,6 @@ I build mobile and web products for sellers and booking teams. I founded Mosaed,
 ### [Ehjezlee  /  Reservation platform](https://play.google.com/store/apps/details?id=com.move_fwd.ehjezly_customer) | Nov 2023 – Sep 2024
 
 - Designed the MongoDB data model for properties, guests and reservations. Built the NestJS API with JWT authentication, the React admin panel and live availability updates. Deployed the platform on a VPS.
-
-### [Malaeb Yemen  /  Sports venue bookings](https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client) | Aug 2023 – Nov 2023
-
-- Mapped the booking flow with the mobile and backend teams. Built a React calendar and admin tools to manage venues, resolve schedule conflicts and review reservations.
 
 ### [Talabya  /  E-commerce platform](https://play.google.com/store/apps/details?id=com.stepfwd.talabya_customer) | Jun 2023 – Nov 2023
 

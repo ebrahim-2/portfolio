@@ -3,30 +3,32 @@ import { ProjectLayout } from '@/components/ProjectLayout'
 export const project = {
   slug: 'malaeb-yemen',
   title: 'Malaeb Yemen',
-  description: 'A mobile booking service for sports fields and recreation clubs in Yemen.',
-  date: '2023-08-01',
-  role: 'Analyst and Admin Panel Developer',
+  description: 'I rebuilt Malaeb from scratch, including the mobile app, web dashboard, API and database.',
+  date: '2026-12-31',
+  role: 'Full-stack software engineer',
   company: 'Move Forward',
-  technologies: ['ReactJS', 'Admin Dashboard', 'UI/UX', 'RESTful API'],
+  technologies: ['Flutter', 'Dart', 'Go', 'PostgreSQL', 'React', 'TypeScript'],
   liveUrl:
     'https://play.google.com/store/apps/details?id=com.stepfwd.malaeb_client',
 }
 
 export const metadata = {
   title: 'Malaeb Yemen',
-  description: 'A mobile booking service for sports fields and recreation clubs in Yemen.',
+  description: 'I rebuilt Malaeb from scratch, including the mobile app, web dashboard, API and database.',
 }
 
 export default (props) => <ProjectLayout project={project} {...props} />
 
-## Behind a pitch booking
+## From the dashboard to the whole platform
 
-Players want to find a free field and reserve it. The people running the venue need to see the rest of the day’s schedule, spot conflicts and handle changes. My work focused on that second experience.
+In 2023, I mapped the booking flow and built the original React dashboard for venue staff. In 2026, I took on the entire rebuild at Move Forward. I designed the PostgreSQL database, wrote the Go API and built both the Flutter app and the React dashboard in TypeScript.
 
-From August to November 2023, I helped map the booking flow and built the React admin panel. I worked with the mobile and backend developers and the UI designer to agree on what each person should see when a reservation changes.
+## One pitch, two ways to book
 
-## Building the admin panel
+A player can book a pitch on a phone while someone at the venue takes a booking in person. Both need to know whether the same hour is still available.
 
-I built a calendar so staff could check bookings across venues. From the dashboard, administrators could also edit facility details, manage access for venue owners, and review customer accounts.
+I put the booking rules in the Go API and connected both clients to it. Staff can see reservations made through the app alongside the ones they enter themselves.
 
-I integrated the dashboard with the booking API to show changes as they happened. Reports brought reservations, revenue and usage patterns together so venue operators could see which time slots were busiest.
+## One app for three roles
+
+I built a single Flutter app for players, venue operators and coaches. Players can compare pitch prices, book a time or join a pickup match. Operators manage schedules and reservations, and coaches organize training sessions.

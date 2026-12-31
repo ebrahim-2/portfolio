@@ -13,7 +13,8 @@ export const selected = [
   {
     name: 'Malaeb Yemen',
     slug: 'malaeb-yemen',
-    description: 'A booking platform for sports venues across Yemen.',
+    description:
+      'I built the mobile app, dashboard, API and database from scratch.',
     image: 'malaeb-play',
     alt: 'Malaeb venue search and pitch prices beside two illustrated footballers',
   },

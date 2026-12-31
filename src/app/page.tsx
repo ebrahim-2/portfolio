@@ -28,7 +28,7 @@ const chapters = [
   [
     '2023',
     'One booking, three calendars',
-    'With Malaeb, I built the dashboard that helped staff manage sports venues. At Ehjezlee, I led the project and designed the database and API. A guest, a chalet owner and a support agent could all be looking at the same date. A booking on one screen had to change what the other two could offer.',
+    'I built Malaeb’s original venue dashboard. At Ehjezlee, I led the project and designed the database and API. A guest, a chalet owner and a support agent could all be looking at the same date. A booking on one screen had to change what the other two could offer.',
   ],
   [
     '2024',
@@ -37,8 +37,8 @@ const chapters = [
   ],
   [
     '2026',
-    'Building my own product',
-    'I founded Mosaed to help sellers track credit sales when the connection drops. I built the mobile ledger with React Native and SQLite so a payment updates the seller’s balance immediately. Once it syncs, the customer can check the same entry.',
+    'Building Mosaed and rebuilding Malaeb',
+    'I founded Mosaed to help sellers track credit sales when the connection drops. I built the mobile ledger with React Native and SQLite so a payment updates the seller’s balance immediately. Once it syncs, the customer can check the same entry. At Move Forward, I also rebuilt Malaeb from scratch, including the Flutter app, React dashboard, Go API and PostgreSQL database.',
   ],
 ]
 const skills = [
@@ -54,8 +54,8 @@ const skills = [
   ],
   [
     'APIs and data',
-    'Node.js, NestJS, PostgreSQL, MongoDB, SQLite, Supabase',
-    'I designed the relationships between guests, properties and bookings in Ehjezlee. In Mosaed, I use SQLite to keep a working copy of the ledger on the phone.',
+    'Go, Node.js, NestJS, PostgreSQL, MongoDB, SQLite, Supabase',
+    'I built the Go API and PostgreSQL schema that keep Malaeb’s mobile app and venue dashboard on the same booking calendar. In Mosaed, I use SQLite to keep a working copy of the ledger on the phone.',
   ],
   [
     'AI and search',
@@ -127,6 +127,9 @@ export default async function Home() {
                   <Link href="/projects/malaeb-yemen">Malaeb Yemen</Link>
                   <Link href="/projects/ehjezlee-platform">Ehjezlee</Link>
                 </>
+              )}
+              {i === 5 && (
+                <Link href="/projects/malaeb-yemen">The Malaeb rebuild</Link>
               )}
               {i === 4 && (
                 <Link href="/projects/ai-assistant-ehjezlee">
